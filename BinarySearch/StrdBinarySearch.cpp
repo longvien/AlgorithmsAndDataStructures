@@ -17,6 +17,6 @@ signed main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     vector<int> n1 = {1,2,3,4,5,6};
-    cout << BinarySearch(0,n1.size(), 5, n1) << endl;
+    cout << BinarySearch(0,n1.size()-1, 5, n1) << endl;
     return 0; 
 }
