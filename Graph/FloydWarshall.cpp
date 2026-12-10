@@ -34,22 +34,20 @@ void FloydWarshall(int v, vector<vector<int>>& dis, vector<vector<int>>& nxt) {
 }
 
 signed main() {
-    int v = 2, e = 2;
-    // int v, e;
-    // cin >> v >> e;
-    // vector<vector<int>> dis = vector<vector<int>>(v, vector<int>(v, INF));
-    // vector<vector<int>> nxt = vector<vector<int>>(v, vector<int>(v,-1));
-    vector<vector<int>> dis = {{0, 6}, {-7, 0}}, nxt = {{0,0}, {1,1}};
-    // for (; e > 0; e--) {
-    //     int u, v, c;
-    //     cin >> u >> v >> c;
-    //     dis[u][v] = c;
-    //     nxt[u][v] = u;
-    // }
-    // for (int i = 0; i < v; i++) {
-    //     dis[i][i] = 0;
-    //     nxt[i][i] = i;
-    // }
+    int v, e;
+    cin >> v >> e;
+    vector<vector<int>> dis = vector<vector<int>>(v, vector<int>(v, INF));
+    vector<vector<int>> nxt = vector<vector<int>>(v, vector<int>(v,-1));
+    for (; e > 0; e--) {
+        int u, v, c;
+        cin >> u >> v >> c;
+        dis[u][v] = c;
+        nxt[u][v] = u;
+    }
+    for (int i = 0; i < v; i++) {
+        dis[i][i] = 0;
+        nxt[i][i] = i;
+    }
     FloydWarshall(v, dis, nxt);
     vector<int> ans = PathReconstructor(dis, nxt, 2, 0, 1);
     if (ans[0] == -1) {cout << "No valid path exist \n"; return 0;}
