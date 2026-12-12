@@ -46,20 +46,6 @@ vector<int> dijkstra(int s, int e) {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 signed main() {
     vector<int> ans = dijkstra(1,4);
     for (int i : ans) cout << i << " ";
