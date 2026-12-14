@@ -56,6 +56,7 @@ unordered_map<int, int> spfa(int src, unordered_map<int, vector<pair<int, int>>>
     return dis;
 }
 
+
 signed main() {
     unordered_map<int, vector<pair<int, int>>> adj;
     unordered_set<int> nodes;
