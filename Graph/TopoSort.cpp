@@ -1,12 +1,12 @@
 #include <bits/stdc++.h>
-using namespcace std;
+using namespace std;
 
-bool cyclDetection() {
-
-}
+// bool cyclDetection() {
+//     return false;
+// }
 
 vector<int> topoSort() {
-
+    return {};
 }
 
 vector<int> kahnAlgo(unordered_map<int, vector<int>> adj) {
@@ -14,7 +14,10 @@ vector<int> kahnAlgo(unordered_map<int, vector<int>> adj) {
     queue<int> q;
     vector<int> v;
     for (auto& [n, neib] : adj) {
-        for (int& i : adj[neigb]) {
+        if (!inDeg.count(n)) {
+            inDeg[n] = 0;
+        }
+        for (int& i : neib) {
             inDeg[i]++;
         }
     }
@@ -39,6 +42,10 @@ vector<int> kahnAlgo(unordered_map<int, vector<int>> adj) {
 }
 
 signed main() {
-    
+    unordered_map<int, vector<int>> adj = {{0,{1}},{1,{2, 4, 3}},{2,{3}},{3,{}},{4,{5}},{5,{6, 7}},{6,{7}},{7,{}}};
+    vector<int> bfsTopo = kahnAlgo(adj);
+    for (int& i : bfsTopo) {
+        cout << i << " ";
+    }
     return 0;
 }
