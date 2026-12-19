@@ -67,7 +67,7 @@ vector<vector<int>> kosaraju (unordered_map<int, vector<int>>& adj) {
 signed main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    unordered_map<int, vector<int>> adj = {{0,{1}},{1,{}},{2,{3}},{3,{}}}; // Example
+    unordered_map<int, vector<int>> adj = {{0,{1}}, {1,{2,3}}, {2,{0}}, {3,{4}}, {4,{}}}; // Example
     vector<vector<int>> SCCs = kosaraju(adj);
     for (auto& i : SCCs) {
         for (auto& j : i) {
