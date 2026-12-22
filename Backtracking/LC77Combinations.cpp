@@ -10,7 +10,7 @@ public:
         }
 
         for (int i = idx; i <= n; i++) {
-            if (curr.size() + (n-idx+1) < k) continue; // if nrCurrEle + allOtherEle left < k => Not valid => Prune
+            if (curr.size() + (n-idx+1) < k) break; // if nrCurrEle + allOtherEle left < k => Not valid => Prune
             int org = idx;
             idx = i+1;
             curr.push_back(i);
