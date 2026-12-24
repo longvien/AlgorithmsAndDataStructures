@@ -4,60 +4,60 @@ using namespace std;
 
 class Solution {
 public:
-    void helper(vector<vector<char>>& board, int r, int c, vector<bool> ch, int tV, bool& end) {
-        unordered_set<int> vis;
-        for (int i = 0; i < 9; i++) {
-            if (board[r][i] != '.' && !vis.count(board[r][i]-'0')) {ch[board[r][i]-'0'] = false; tV--; vis.insert(board[r][i]-'0');}
-            if (board[i][c] != '.' && !vis.count(board[i][c]-'0')) {ch[board[i][c]-'0'] = false; tV--; vis.insert(board[i][c]-'0');}
-        }
-        int boxr, boxc;
-        if (0 <= r && r <= 2) { boxr = 2;}
-        elif (3 <= r && r <= 5) {boxr = 5;}
-        elif (6 <= r && r <= 8) {boxr = 8;}
-        if (0 <= c && c <= 2) {boxc = 2;}
-        elif (3 <= c && c <= 5) {boxc = 5;}
-        elif (6 <= c && c <= 8) {boxc = 8;}
-        for (int i = boxr-2; i < boxr+1; i++) {
-            for (int j = boxc-2; j < boxc+1; j++) {
-                if (board[i][j] != '.' && !vis.count(board[i][j]-'0')) {ch[board[i][j]-'0'] = false; tV--; vis.insert(board[i][j]-'0');}
-            }
-        }
-        // ^ Mark possible choice left 
-        
-        if (tV==0) return;
-        for (int i = 1; i < 10; i++) { 
-            bool npos = false;
-            if (ch[i]) {
-                board[r][c] = static_cast<char>(i + '0');
-                for (int j = r; j < 10; j++) {
-                    if (j==9) {end = true; return;}
-                    for (int k = 0; k < 9; k++) {
-                        if (board[j][k]=='.') {
-                            vector<bool> chre(10, true);
-                            helper(board, j, k, chre, 9, end);
-                            if (end) { return; }
-                            board[r][c] = '.';
-                            npos = true;
-                            break;
-                        }
-                    }
-                    if(npos) break;
-                }
-            }
-        }
-    }
-    
-    void solveSudoku(vector<vector<char>>& board) {
-        vector<bool> ch(10, true);
-        bool end = false;
+    void solver(vector<vector<char>>& board, bool& end) {
+        bitset<10> canOff;
+        int nCan = INT_MAX, br, bc;
+        bool fmCan = false;
+
         for (int r = 0; r < 9; r++) {
             for (int c = 0; c < 9; c++) {
                 if (board[r][c] == '.') {
-                    helper(board, r, c, ch, 9, end);
-                    return;
+                    bitset<10> can("1111111110");
+                    int mCan = 9;
+                    for (int i = 0; i < 9; i++) {
+                        if (board[r][i]!='.'&&can[board[r][i]-'0']) {mCan--; can[board[r][i]-'0'] = false;}
+                        if (board[i][c]!='.'&&can[board[i][c]-'0']) {mCan--; can[board[i][c]-'0'] = false;}
+                    }
+                    int boxr, boxc;
+                    if (0 <= r && r <= 2) { boxr = 2;}
+                    elif (3 <= r && r <= 5) {boxr = 5;}
+                    elif (6 <= r && r <= 8) {boxr = 8;}
+                    if (0 <= c && c <= 2) {boxc = 2;}
+                    elif (3 <= c && c <= 5) {boxc = 5;}
+                    elif (6 <= c && c <= 8) {boxc = 8;}
+                    for (int i = boxr-2; i < boxr+1; i++) {
+                        for (int j = boxc-2; j < boxc+1; j++) {
+                            if (board[i][j] != '.' && can[board[i][j]-'0']) {can[board[i][j]-'0'] = false; mCan--;}
+                        }
+                    }
+                    if (mCan == 0) return;
+                    if (mCan < nCan) {
+                        nCan = mCan;
+                        br = r;
+                        bc = c;
+                        canOff = can;
+                        if (mCan==1) {
+                            fmCan = true;
+                            break;
+                        }
+                    }
                 }
             }
+            if (fmCan) break;
         }
+        if (nCan==INT_MAX) {end = true; return;}
+        for (int i = 1; i < 10 ; i++) {
+            if (canOff[i]) {
+                board[br][bc] = static_cast<char>(i + '0');
+                solver(board, end);
+                if (end) return;
+                board[br][bc] = '.';
+            }
+        }
+    }
+    void solveSudoku(vector<vector<char>>& board) {
+        bool end = false;
+        solver(board, end);
     }
 };
 
@@ -73,3 +73,5 @@ signed main() {
     }
     return 0;
 }
+
+// Sudoku Solver using Minimun Remaining Value (Heuristic)
